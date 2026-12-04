@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login – WMW Publisher</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.55;color:#1b1b1b;background:#fff}code{display:block;word-break:break-all;background:#f2f2f2;padding:12px;border-radius:8px;font-size:15px}</style></head><body>
+<h1>WMW Publisher login</h1>
+<p id="msg">Reading the login answer…</p>
+<p>Copy the whole line below and paste it into the waiting terminal script. Do not share it with anyone; it is valid for a few minutes only.</p>
+<code id="out"></code>
+<script>
+var q = new URLSearchParams(location.search);
+var out = document.getElementById('out'), msg = document.getElementById('msg');
+if (q.get('code')) { out.textContent = location.search.slice(1); msg.textContent = 'Login received.'; }
+else { msg.textContent = 'Login failed: ' + (q.get('error_description') || q.get('error') || 'no code'); out.style.display = 'none'; }
+</script>
+<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></p>
+</body></html>
